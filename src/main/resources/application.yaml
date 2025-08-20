@@ -1,0 +1,24 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ai-test-service
+  profiles:
+    active: dev
+
+# 火山引擎AI配置
+volcano:
+  ai:
+    # 基础配置
+    access-key: ${VOLCANO_ACCESS_KEY:your-access-key}
+    secret-key: ${VOLCANO_SECRET_KEY:your-secret-key}
+    region: ${VOLCANO_REGION:cn-north-1}
+    endpoint: ${VOLCANO_ENDPOINT:https://ark.cn-beijing.volces.com}
+    model:
+      chat: ${VOLCANO_CHAT_MODEL:doubao-seed-1-6-250615}
+    timeout:
+      connection: 30000  # 连接超时30秒
+      read: 60000       # 读取超时60秒
